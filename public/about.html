@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — Weather Parade</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  
+  <!-- App styles -->
+<style>
+  :root{
+  --bg1: #e6f3ff;
+  --bg2: #fff7e6;
+  --accent: #0077ff;
+  --muted: #6b7280;
+  --card: #ffffff;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 6px 18px rgba(12,32,63,0.08);
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Reset & base */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg,var(--bg1),var(--bg2));
+  color:#0b1220;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+  font-size:16px;
+}
+
+/* Container */
+.container{max-width:1100px;margin:0 auto;padding:20px}
+
+/* NAV */
+.nav{backdrop-filter: blur(4px);position:sticky;top:0;z-index:40;background:var(--glass)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand h1{margin:0;font-size:18px}
+.brand small{display:block;font-size:12px;color:var(--muted)}
+.nav-links{list-style:none;margin:0;padding:0;display:flex;gap:16px}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;transition:color 0.2s}
+.nav-links a:hover,
+.nav-links a[aria-current="page"]{color:var(--accent)}
+
+/* HERO */
+.hero{padding:56px 0 36px;position:relative;overflow:hidden;text-align:left}
+.hero-content{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.hero h2{font-size:28px;line-height:1.3;margin:0}
+.subtitle{color:var(--muted);font-size:16px;max-width:600px}
+
+/* PANELS */
+.panel{background:var(--card);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:var(--shadow)}
+.panel h3{font-size:20px;margin-bottom:12px;color:#1e293b}
+.panel p{font-size:15px;line-height:1.6;color:#334155}
+.panel ul{padding-left:18px;list-style:disc;color:#334155}
+.panel ul li{margin-bottom:8px;font-size:15px}
+
+/* Footer */
+.footer{padding:18px;text-align:center;color:var(--muted);font-size:14px}
+
+/* Utilities */
+.hidden{display:none}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus styles for accessibility */
+*:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------------- Responsive Tweaks ---------------- */
+
+/* Mobile adjustments */
+@media(max-width: 768px) {
+  .hero h2 { font-size:24px; }
+  .subtitle { font-size:14px; }
+  .panel { padding:14px; }
+  .panel h3 { font-size:18px; }
+  .panel p, .panel ul li { font-size:14px; }
+  .nav-inner{flex-direction:column;gap:10px}
+  .nav-links{flex-wrap:wrap;justify-content:center}
+}
+
+/* Tablet / Small desktop */
+@media(min-width: 769px) and (max-width: 1024px) {
+  .hero h2 { font-size:32px; }
+  .panel h3 { font-size:22px; }
+  .subtitle { font-size:15px; }
+}
+
+/* Large desktop */
+@media(min-width: 1200px) {
+  .hero h2 { font-size:40px; }
+  .subtitle { font-size:18px; }
+  .panel { padding:24px; }
+  .panel h3 { font-size:24px; }
+}
+
+</style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <h1>Weather Parade</h1>
+        <small>Will It Rain On My Parade? 🌦️</small>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html#hero">Home</a></li>
+        <li><a href="index.html#dashboard">Dashboard</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content container">
+      <h2>About Weather Parade 🌦️</h2>
+      <p class="subtitle">Learn more about the project, data sources, and mission.</p>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <section class="panel">
+      <h3>🚀 Our Mission</h3>
+      <p>
+        Weather Parade was built as part of the <strong>NASA Space Apps Challenge 2025</strong>.  
+        Our mission is to help people plan their activities by providing accessible, data-driven 
+        weather forecasts enriched with <strong>NASA Earth Science data</strong>.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h3>🛰️ Data Sources</h3>
+      <ul>
+        <li>Open-Meteo Forecast API — Free weather forecasts with no API key required.</li>
+        <li>NASA GIBS (Global Imagery Browse Services) — Satellite imagery overlays.</li>
+        <li>NASA Earthdata & Giovanni — Earth observation and analysis tools.</li>
+        <li>OpenStreetMap — Map and location data.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h3>👩‍💻 The Team</h3>
+      <p>
+        This app was created by Mohamed Abdelfatah.
+      </p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>Built for NASA Space Apps Challenge 2025 🚀 — Weather Parade</p>
+      <p class="muted">Data sources: Open-Meteo, NASA GIBS, OpenStreetMap.</p>
+    </div>
+  </footer>
+</body>
+</html>
